@@ -1,0 +1,41 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class MenuCircleDrager : MonoBehaviour, IDragHandler, IBeginDragHandler
+
+{
+    [Header("UI References")]
+    public RectTransform center;        // 圆心（Handle 的父物体或圆环）
+    public MenuCircleBar circleBar;     // 你的 MenuCircleBar 脚本
+
+    [Header("Settings")]
+    public float startAngle = 90f;     // 起始角度，正上方 = -90°
+
+    // 当拖拽开始时直接调用 OnDrag，保证点击立即生效
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        OnDrag(eventData);
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        Vector2 localPos;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            center,
+            eventData.position,
+            eventData.pressEventCamera,
+            out localPos
+        );
+
+        // 计算角度（以正上方为 0）
+        float angle = Mathf.Atan2(localPos.y, localPos.x) * Mathf.Rad2Deg;
+        angle = (angle + 360f + 90f) % 360f;
+
+        // 映射到 0~1
+        float volume = angle / 360f;
+
+        circleBar.VolumeChange(volume);
+    }
+}
