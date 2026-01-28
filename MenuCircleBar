@@ -1,0 +1,26 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class MenuCircleBar : MonoBehaviour
+{
+    public Image _bar;
+    public RectTransform _button;
+
+    public float _volume = 0;
+
+    
+    void Update()
+    {
+        //VolumeChange(_volume);
+    }
+
+    public void VolumeChange(float volume)
+    {
+        //float amount = (volume / 100.0f);
+        _bar.fillAmount = volume;
+        float buttonAngle = volume * 360;
+        _button.localEulerAngles = new Vector3(0,0, buttonAngle); 
+    }
+}
